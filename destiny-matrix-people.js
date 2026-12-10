@@ -1,5 +1,10 @@
 window.DM_PEOPLE = [
   {
+    "name": "Гитлер",
+    "gender": "Male",
+    "dob": "04/20/1889"
+  },
+  {
     "name": "Мама",
     "gender": "Female",
     "dob": "09/29/1971"
@@ -29,7 +34,7 @@ window.DM_PEOPLE = [
     "gender": "Female",
     "dob": "12/26/1991"
   },
-    {
+  {
     "name": "Миша М",
     "gender": "Male",
     "dob": "07/18/2003"
@@ -39,7 +44,7 @@ window.DM_PEOPLE = [
     "gender": "Female",
     "dob": "09/22/1997"
   },
-    {
+  {
     "name": "Саша К",
     "gender": "Female",
     "dob": "06/25/2008"
