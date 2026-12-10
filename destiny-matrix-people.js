@@ -10,7 +10,7 @@ window.DM_PEOPLE = [
     "dob": "04/29/1968"
   },
   {
-    "name": "Дима Числов",
+    "name": "Дима Ч",
     "gender": "Male",
     "dob": "08/09/1996"
   },
@@ -20,7 +20,7 @@ window.DM_PEOPLE = [
     "dob": "12/08/1996"
   },
   {
-    "name": "Алина М",
+    "name": "Алина К",
     "gender": "Female",
     "dob": "11/20/2005"
   },
