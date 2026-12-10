@@ -29,20 +29,25 @@ window.DM_PEOPLE = [
     "gender": "Female",
     "dob": "12/26/1991"
   },
+    {
+    "name": "Миша М",
+    "gender": "Male",
+    "dob": "07/18/2003"
+  },
   {
     "name": "Арина Ш",
     "gender": "Female",
     "dob": "09/22/1997"
   },
+    {
+    "name": "Саша К",
+    "gender": "Female",
+    "dob": "06/25/2008"
+  },
   {
     "name": "Лера Ш",
     "gender": "Female",
     "dob": "07/29/1995"
-  },
-  {
-    "name": "Саша К",
-    "gender": "Female",
-    "dob": "06/25/2008"
   },
   {
     "name": "Кирил Л",
