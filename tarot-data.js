@@ -35,7 +35,19 @@ DM.UI_I18N = {
     svgPersonal: "personal",
     svgPower: "power",
     svgFatherLine: "father's line",
-    svgMotherLine: "mother's line"
+    svgMotherLine: "mother's line",
+    // Triad / 3-Energy Module
+    triadPanelTitle: "3-Energy Triads",
+    triadClearTitle: "Clear triad highlight",
+    modeSingle: "1 Arcana",
+    modeTriad: "3 Energies",
+    triadCalloutPrefix: "3-ENERGY PROGRAM",
+    triadComputedNote: "Calculated Purpose Triad (axes highlighted)",
+    triadEssence: "Core Essence of the Triad",
+    triadShadow: "Out of Balance (Shadow Manifestation)",
+    triadLight: "In Balance (Resource State)",
+    triadKey: "Integration Key",
+    triadEmptyHint: "Calculate a matrix first, then pick any 3-energy triad on the left to highlight it and read the program."
   },
   ru: {
     appTitle: "Матрица Судьбы",
@@ -71,7 +83,19 @@ DM.UI_I18N = {
     svgPersonal: "личная",
     svgPower: "сила",
     svgFatherLine: "линия отца",
-    svgMotherLine: "линия матери"
+    svgMotherLine: "линия матери",
+    // Triad / 3-Energy Module
+    triadPanelTitle: "Связки из 3 энергий",
+    triadClearTitle: "Снять выделение связки",
+    modeSingle: "1 Аркан",
+    modeTriad: "3 Энергии",
+    triadCalloutPrefix: "СВЯЗКА ИЗ 3 ЭНЕРГИЙ",
+    triadComputedNote: "Расчётная связка предназначения (подсвечены оси)",
+    triadEssence: "Суть триады (программы)",
+    triadShadow: "В минусе (Как проявляется сейчас)",
+    triadLight: "В плюсе (Выход в ресурс)",
+    triadKey: "Ключ проработки",
+    triadEmptyHint: "Сначала рассчитайте матрицу, затем выберите любую связку из 3 энергий слева, чтобы обвести её и прочитать программу."
   }
 };
 
@@ -189,7 +213,8 @@ DM.MD_I18N = {
       "Social Purpose (Father {father} + Mother {mother})",
       "General / Spiritual Purpose"
     ],
-    s6: "6. 80-Year Age Timeline"
+    s6: "6. 80-Year Age Timeline",
+    s7: "7. 3-Energy Triads & Programs"
   },
   ru: {
     title: "МАТРИЦА СУДЬБЫ",
@@ -235,7 +260,583 @@ DM.MD_I18N = {
       "Социальное (Род отца {father} + Род матери {mother})",
       "Духовное (общее)"
     ],
-    s6: "6. Прогностика по годам (80-летний цикл)"
+    s6: "6. Прогностика по годам (80-летний цикл)",
+    s7: "7. Связки из трёх энергий (Программы)"
+  }
+};
+
+// Complete specification of 3-Energy Triads (Programs)
+DM.TRIAD_DEFS = [
+  {
+    id: "karmicTail",
+    cat: "karma",
+    color: "#f26d85",
+    nodes: ["bot", "botMid", "botInner"],
+    keys: ["bot", "botMid", "botInner"],
+    calloutPos: "right",
+    ru: {
+      name: "Кармический хвост",
+      sub: "60 лет (низ) • Главный урок души",
+      role1: "Корень кармического долга (основа)",
+      role2: "Сценарий повторения (середина хвоста)",
+      role3: "Точка выхода в отношения (вход)"
+    },
+    en: {
+      name: "Karmic Tail",
+      sub: "60 yrs (bottom) • Core soul lesson",
+      role1: "Root karmic lesson (base)",
+      role2: "Repeating mechanism (middle)",
+      role3: "Relationship gateway (entrance)"
+    }
+  },
+  {
+    id: "portrait",
+    cat: "talents",
+    color: "#a87ffb",
+    nodes: ["left", "leftOuter2", "leftInner"],
+    keys: ["left", "leftOuter2", "leftInner"],
+    calloutPos: "below",
+    ru: {
+      name: "Портрет / Визитная карточка",
+      sub: "0 лет (лево) • Каким видит мир",
+      role1: "Первое впечатление и подача себя",
+      role2: "Фильтр общения с людьми",
+      role3: "Творческое самовыражение"
+    },
+    en: {
+      name: "Portrait / Business Card",
+      sub: "0 yrs (left) • How the world sees you",
+      role1: "First impression & outward persona",
+      role2: "Social communication filter",
+      role3: "Creative self-expression"
+    }
+  },
+  {
+    id: "talents",
+    cat: "talents",
+    color: "#6996ff",
+    nodes: ["top", "topOuter2", "topInner"],
+    keys: ["top", "topOuter2", "topInner"],
+    calloutPos: "right",
+    ru: {
+      name: "Зона талантов",
+      sub: "20 лет (верх) • Высшие дары и вдохновение",
+      role1: "Высший талант от рождения (небо)",
+      role2: "Канал духовного вдохновения",
+      role3: "Интеллектуальный и творческий дар"
+    },
+    en: {
+      name: "Talent Zone",
+      sub: "20 yrs (top) • Higher gifts & inspiration",
+      role1: "Innate higher talent (Heaven)",
+      role2: "Channel of spiritual inspiration",
+      role3: "Intellectual & creative gift"
+    }
+  },
+  {
+    id: "fatherTalents",
+    cat: "lineage",
+    color: "#8a99b8",
+    nodes: ["leftTop", "ltMid", "ltInner"],
+    keys: ["leftTop", "ltMid", "ltInner"],
+    calloutPos: "belowLeft",
+    ru: {
+      name: "Таланты мужского рода",
+      sub: "10 лет • Линия отца (Небо)",
+      role1: "Духовный дар по линии отца",
+      role2: "Способ реализации мужской силы",
+      role3: "Внутренняя опора рода отца"
+    },
+    en: {
+      name: "Father's Line Talents",
+      sub: "10 yrs • Paternal Lineage (Heaven)",
+      role1: "Spiritual gift from father's line",
+      role2: "Channel of paternal strength",
+      role3: "Inner pillar of father's lineage"
+    }
+  },
+  {
+    id: "motherTalents",
+    cat: "lineage",
+    color: "#8a99b8",
+    nodes: ["topRight", "trMid", "trInner"],
+    keys: ["topRight", "trMid", "trInner"],
+    calloutPos: "belowRight",
+    ru: {
+      name: "Таланты женского рода",
+      sub: "30 лет • Линия матери (Небо)",
+      role1: "Духовный дар по линии матери",
+      role2: "Творческий и интуитивный поток рода",
+      role3: "Внутренняя гармония рода матери"
+    },
+    en: {
+      name: "Mother's Line Talents",
+      sub: "30 yrs • Maternal Lineage (Heaven)",
+      role1: "Spiritual gift from mother's line",
+      role2: "Creative & intuitive lineage flow",
+      role3: "Inner harmony of mother's lineage"
+    }
+  },
+  {
+    id: "fatherKarma",
+    cat: "lineage",
+    color: "#f2994a",
+    nodes: ["botRight", "brMid", "brInner"],
+    keys: ["botRight", "brMid", "brInner"],
+    calloutPos: "aboveRight",
+    ru: {
+      name: "Карма мужского рода",
+      sub: "50 лет • Линия отца (Земля)",
+      role1: "Материальная задача рода отца",
+      role2: "Родовой сценарий в действиях и воле",
+      role3: "Глубинный урок предков по отцу"
+    },
+    en: {
+      name: "Father's Line Karma",
+      sub: "50 yrs • Paternal Lineage (Earth)",
+      role1: "Material task of father's line",
+      role2: "Ancestral pattern in action & will",
+      role3: "Deep lesson of paternal ancestors"
+    }
+  },
+  {
+    id: "motherKarma",
+    cat: "lineage",
+    color: "#f2994a",
+    nodes: ["leftBot", "lbMid", "lbInner"],
+    keys: ["leftBot", "lbMid", "lbInner"],
+    calloutPos: "aboveLeft",
+    ru: {
+      name: "Карма женского рода",
+      sub: "70 лет • Линия матери (Земля)",
+      role1: "Материальная задача рода матери",
+      role2: "Сценарий принятия и чувств в роду",
+      role3: "Глубинный урок предков по матери"
+    },
+    en: {
+      name: "Mother's Line Karma",
+      sub: "70 yrs • Maternal Lineage (Earth)",
+      role1: "Material task of mother's line",
+      role2: "Pattern of acceptance & emotion",
+      role3: "Deep lesson of maternal ancestors"
+    }
+  },
+  {
+    id: "materialKarma",
+    cat: "karma",
+    color: "#f26d85",
+    nodes: ["right", "rightMid", "rightInner"],
+    keys: ["right", "rightMid", "rightInner"],
+    calloutPos: "below",
+    ru: {
+      name: "Материальная карма",
+      sub: "40 лет (право) • Опыт и финансовый блок",
+      role1: "Главная материальная задача (год)",
+      role2: "Опыт прошлого в теме ресурсов",
+      role3: "Вход в денежный канал"
+    },
+    en: {
+      name: "Material Karma",
+      sub: "40 yrs (right) • Past experience & money gate",
+      role1: "Core material task (birth year)",
+      role2: "Past-life pattern around resources",
+      role3: "Money channel entrance"
+    }
+  },
+  {
+    id: "loveChannel",
+    cat: "spheres",
+    color: "#f26d85",
+    nodes: ["botInner", "loveNode", "channelMid"],
+    keys: ["botInner", "loveNode", "channelMid"],
+    calloutPos: "aboveLeft",
+    ru: {
+      name: "Канал отношений",
+      sub: "Любовь • Партнёрство и близость",
+      role1: "Вход в отношения (что притягивает)",
+      role2: "Точка Любви (образ идеального союза)",
+      role3: "Точка баланса отношений и финансов"
+    },
+    en: {
+      name: "Relationship Channel",
+      sub: "Love • Partnership & intimacy",
+      role1: "Relationship entrance (attraction)",
+      role2: "Love Node (ideal union archetype)",
+      role3: "Love & money equilibrium point"
+    }
+  },
+  {
+    id: "moneyChannel",
+    cat: "spheres",
+    color: "#e0b861",
+    nodes: ["channelMid", "moneyNode", "rightInner"],
+    keys: ["channelMid", "moneyNode", "rightInner"],
+    calloutPos: "aboveLeft",
+    ru: {
+      name: "Зона денег (Финансы)",
+      sub: "Денежный канал • Реализация и доход",
+      role1: "Точка баланса (условие роста)",
+      role2: "Точка Денег (источник дохода)",
+      role3: "Вход в денежный поток"
+    },
+    en: {
+      name: "Money Zone (Finance)",
+      sub: "Money Channel • Vocation & income",
+      role1: "Balance point (condition for growth)",
+      role2: "Money Node (primary income flow)",
+      role3: "Money channel entrance"
+    }
+  },
+  {
+    id: "loveMoneyBridge",
+    cat: "spheres",
+    color: "#4cc38a",
+    nodes: ["loveNode", "channelMid", "moneyNode"],
+    keys: ["loveNode", "channelMid", "moneyNode"],
+    calloutPos: "belowRight",
+    ru: {
+      name: "Ось Любви и Денег",
+      sub: "Единый баланс отношений и богатства",
+      role1: "Сердечный фокус в партнёрстве",
+      role2: "Центральный переключатель «Любовь ↔ Деньги»",
+      role3: "Материальная отдача и масштаб"
+    },
+    en: {
+      name: "Love & Money Axis",
+      sub: "Unified balance of love & wealth",
+      role1: "Heart focus in partnership",
+      role2: "Central Love ↔ Money pivot",
+      role3: "Material return & expansion"
+    }
+  },
+  {
+    id: "sexualityPower",
+    cat: "spheres",
+    color: "#4cc38a",
+    nodes: ["leftGreen", "center", "ancestralPower"],
+    keys: ["leftGreen", "center", "ancestralPower"],
+    calloutPos: "below",
+    ru: {
+      name: "Зона сексуальности и силы",
+      sub: "Анахата • Зона комфорта • Сила рода",
+      role1: "Сердечная чакра и чувственность",
+      role2: "Центр личной силы (зона комфорта)",
+      role3: "Родовой ресурс и магнетизм"
+    },
+    en: {
+      name: "Sexuality & Power Zone",
+      sub: "Heart Chakra • Comfort Zone • Ancestral Power",
+      role1: "Heart chakra & sensuality",
+      role2: "Personal power center (comfort zone)",
+      role3: "Ancestral resource & magnetism"
+    }
+  },
+  {
+    id: "personalPurpose",
+    cat: "purpose",
+    color: "#d4b270",
+    nodes: [],
+    axisLines: ["sky", "earth"],
+    keys: ["skyLine", "earthLine", "personalPurp"],
+    computed: true,
+    ru: {
+      name: "Задачи души: Личное",
+      sub: "20–40 лет • Небо + Земля = Личное",
+      role1: "Духовная задача (линия Неба)",
+      role2: "Материальная задача (линия Земли)",
+      role3: "Итоговое личное предназначение"
+    },
+    en: {
+      name: "Soul Tasks: Personal Purpose",
+      sub: "20–40 yrs • Heaven + Earth = Personal",
+      role1: "Spiritual task (Heaven axis)",
+      role2: "Material task (Earth axis)",
+      role3: "Resulting Personal Purpose"
+    }
+  },
+  {
+    id: "socialPurpose",
+    cat: "purpose",
+    color: "#d4b270",
+    nodes: [],
+    axisLines: ["father", "mother"],
+    keys: ["fatherLine", "motherLine", "socialPurp"],
+    computed: true,
+    ru: {
+      name: "Задачи души: Социальное",
+      sub: "40–60 лет • Род отца + Род матери",
+      role1: "Задача по мужской линии (Род отца)",
+      role2: "Задача по женской линии (Род матери)",
+      role3: "Итоговое социальное предназначение"
+    },
+    en: {
+      name: "Soul Tasks: Social Purpose",
+      sub: "40–60 yrs • Father's + Mother's Line",
+      role1: "Paternal lineage task (Father's line)",
+      role2: "Maternal lineage task (Mother's line)",
+      role3: "Resulting Social Purpose"
+    }
+  }
+];
+
+// Classic Destiny Matrix 3-Energy Programs Library (matched by exact order or normalized sorted set)
+DM.TRIAD_PROGRAMS = {
+  "5-20-15": {
+    ru: {
+      title: "«Бунтарь рода / Гордыня и освобождение»",
+      essence: "Душа пришла с мощным опытом отрицания семейных правил и традиций. Сочетание Иерофанта (5), Суда (20) и Дьявола (15) даёт острую проницательность к чужим слабостям и сильный бунтарский дух, который в плюсе превращается в дар обновлять и исцелять родовую систему.",
+      shadow: "Разрыв связей с родственниками, обиды на родителей, категоричность и поучения, зависимость от чужого мнения или бунт во вред самому себе.",
+      light: "Принятие рода без осуждения, мудрое наставничество, освобождение от деструктивных сценариев семьи и сильный личный авторитет.",
+      key: "Перестать делить людей на «правильных» и «неправильных»; трансформировать критику близких в поддержку и личный пример."
+    },
+    en: {
+      title: "\"Lineage Rebel / Pride & Liberation\"",
+      essence: "The soul carries strong past experience rejecting family rules and dogma. Combining Hierophant (5), Judgement (20), and The Devil (15) grants sharp insight into human nature and rebellious vitality meant to modernize and heal ancestral patterns.",
+      shadow: "Estrangement from relatives, resentment toward parents, rigid lecturing, or self-sabotaging rebellion.",
+      light: "Unconditional acceptance of lineage, wise mentorship, breaking toxic family loops, and authentic authority.",
+      key: "Release rigid judgment of family members; turn critical insight into constructive guidance and self-mastery."
+    }
+  },
+  "9-18-9": {
+    ru: {
+      title: "«Магический дар / Глубина подсознания»",
+      essence: "Удвоенная энергия Отшельника (9) вокруг Луны (18) наделяет исключительной глубиной мышления, силой слова и способностью материализовывать образы из подсознания.",
+      shadow: "Замкнутость, недоверие к миру, надуманные страхи и тревожность, уход в иллюзии или интеллектуальная гордыня.",
+      light: "Глубокая экспертность, целительная сила слова, творческая визуализация и способность передавать редкие знания людям.",
+      key: "Не закрываться в одиночестве: регулярно выводить свои знания и творческие идеи в реальный мир."
+    },
+    en: {
+      title: "\"Mystic Gift / Subconscious Depth\"",
+      essence: "Double Hermit (9) framing The Moon (18) creates profound intellectual depth, persuasive intuition, and the ability to turn focused visualization into tangible reality.",
+      shadow: "Isolation, distrust, unfounded anxiety, escapism, or intellectual pride.",
+      light: "Deep mastery, healing words, creative manifestation, and sharing rare wisdom with others.",
+      key: "Resist hiding in solitude; consistently share your insights and creations with the outside world."
+    }
+  },
+  "18-6-6": {
+    ru: {
+      title: "«Любовная магия / Принятие себя»",
+      essence: "Луна (18) и две энергии Влюблённых (6) создают мощный магнетизм, утончённый эстетический вкус и глубокую потребность в безусловной любви и красоте.",
+      shadow: "Зависимость от оценки партнёра, идеализация людей, страх отвержения, эмоциональные качели и попытки заслужить любовь.",
+      light: "Безусловная любовь к себе, природное обаяние, гармоничные отношения на равных и успех в творчестве и эстетике.",
+      key: "Выбирать себя и внутреннюю честность вместо угождения; опираться на реальные поступки, а не на фантазии."
+    },
+    en: {
+      title: "\"Love Magnetism / Self-Acceptance\"",
+      essence: "The Moon (18) paired with dual Lovers (6) bestows magnetic charm, refined aesthetic sensibility, and a deep calling for heart-centered harmony.",
+      shadow: "Approval-seeking, idealizing partners, fear of rejection, emotional swings, or people-pleasing.",
+      light: "Unconditional self-love, natural magnetism, balanced partnerships, and artistic success.",
+      key: "Choose authenticity over pleasing others; ground romantic ideals in clear reality."
+    }
+  },
+  "12-19-7": {
+    ru: {
+      title: "«Воин света / Лидерство без выгорания»",
+      essence: "Повешенный (12), Солнце (19) и Колесница (7) соединяют масштабную солнечную отдачу, новаторский взгляд и стремительное движение к большим целям.",
+      shadow: "Трудоголизм на износ, синдром спасателя, резкость и агрессия в гонке за результатом, выгорание от гиперответственности.",
+      light: "Вдохновляющее лидерство, масштабные проекты, щедрость, умение вести за собой команды без давления и надрыва.",
+      key: "Чётко соблюдать баланс «отдавать — восстанавливаться» и не брать на себя чужую ответственность."
+    },
+    en: {
+      title: "\"Warrior of Light / Burnout-Free Leadership\"",
+      essence: "The Hanged Man (12), The Sun (19), and The Chariot (7) unite generous solar warmth, unconventional vision, and purposeful forward momentum.",
+      shadow: "Exhausting workaholism, savior complex, impatience or aggression in pursuit of goals, and burnout.",
+      light: "Inspiring leadership, large-scale ventures, generosity, and guiding teams without force.",
+      key: "Protect your recovery rhythm and stop carrying responsibilities that belong to others."
+    }
+  },
+  "15-8-11": {
+    ru: {
+      title: "«Страсть, сила и справедливость»",
+      essence: "Дьявол (15), Справедливость (8) и Сила (11) концентрируют колоссальный энергетический потенциал, харизму и обострённое чувство правды.",
+      shadow: "Вспышки гнева, давление на окружающих, борьба за справедливость жёсткими методами, крайности и искушения.",
+      light: "Высокая выносливость, честное лидерство, умение управлять большими ресурсами и защищать слабых без агрессии.",
+      key: "Направлять избыток силы в спорт, масштабные проекты и стратегическое созидание, а не в борьбу с людьми."
+    },
+    en: {
+      title: "\"Passion, Power & Justice\"",
+      essence: "The Devil (15), Justice (8), and Strength (11) concentrate immense vitality, charisma, and a fierce sense of integrity.",
+      shadow: "Outbursts of anger, forceful control, rigid battles over fairness, and extremes.",
+      light: "Extraordinary stamina, ethical leadership, mastery over major resources, and calm strength.",
+      key: "Channel high intensity into physical training, bold creation, and strategy rather than conflict."
+    }
+  },
+  "6-17-11": {
+    ru: {
+      title: "«Звезда и раскрытие таланта»",
+      essence: "Влюблённые (6), Звезда (17) и Сила (11) дают яркую творческую харизму, умение вдохновлять аудиторию и большой потенциал публичной реализации.",
+      shadow: "Синдром самозванца, страх проявиться, сомнения в собственной ценности или распыление сил впустую.",
+      light: "Яркое проявление дара, признание, творческий поток, магнетизм и энергия для масштабных проектов.",
+      key: "Перестать откладывать выход на сцену жизни — регулярно показывать свои работы и таланты миру."
+    },
+    en: {
+      title: "\"Star Radiance & Talent Unleashed\"",
+      essence: "The Lovers (6), The Star (17), and Strength (11) grant vivid creative charisma, audience appeal, and high capacity for public impact.",
+      shadow: "Impostor syndrome, hiding one's gifts, self-doubt, or scattering energy.",
+      light: "Visible creative mastery, recognition, artistic flow, and sustained drive.",
+      key: "Stop waiting for perfection—consistently showcase your work and gifts to the world."
+    }
+  },
+  "6-22-16": {
+    ru: {
+      title: "«Творческая свобода и пробуждение»",
+      essence: "Влюблённые (6), Шут (22) и Башня (16) разрушают тесные рамки и шаблоны, открывая путь к свободному творчеству и духовному обновлению.",
+      shadow: "Хаотичность, резкие разрывы отношений, страх обязательств или болезненное разрушение привычного уклада.",
+      light: "Лёгкость перемен, смелое новаторство, свобода самовыражения и умение строить новое на прочном фундаменте.",
+      key: "Обновлять устаревшие правила осознанно и творчески, не дожидаясь внешнего кризиса."
+    },
+    en: {
+      title: "\"Creative Freedom & Awakening\"",
+      essence: "The Lovers (6), The Fool (22), and The Tower (16) break confining patterns to open space for authentic creativity and renewal.",
+      shadow: "Chaos, abrupt breakups, fear of commitment, or disruptive upheaval.",
+      light: "Effortless adaptability, bold innovation, expressive freedom, and visionary rebuilding.",
+      key: "Initiate conscious creative renewal before stagnant structures force a crisis."
+    }
+  },
+  "8-10-20": {
+    ru: {
+      title: "«Материальный поток и масштаб рода»",
+      essence: "Справедливость (8), Колесо Фортуны (10) и Суд (20) соединяют системный порядок, удачный поток возможностей и поддержку родовой системы.",
+      shadow: "Тревога за деньги, попытка всё жёстко контролировать вопреки потоку, повторение финансовых ограничений семьи.",
+      light: "Лёгкий и честный финансовый рост, удачные партнёрства, масштабное мышление и процветание.",
+      key: "Сочетать прозрачность и порядок в делах (8) с доверием новым возможностям и масштабу (10, 20)."
+    },
+    en: {
+      title: "\"Material Flow & Lineage Scale\"",
+      essence: "Justice (8), Wheel of Fortune (10), and Judgement (20) align systemic integrity, fortunate timing, and broader collective/ancestral backing.",
+      shadow: "Financial anxiety, over-controlling against natural flow, or repeating family scarcity patterns.",
+      light: "Smooth ethical wealth growth, fortunate alliances, big-picture vision, and prosperity.",
+      key: "Pair clear accountability (8) with trust in timing and larger-scale opportunities (10, 20)."
+    }
+  },
+  "5-8-11": {
+    ru: {
+      title: "«Духовный союз и порядок»",
+      essence: "Иерофант (5), Справедливость (8) и Сила (11) формируют союз, основанный на общих ценностях, честности, взаимном уважении и сильной общей энергии.",
+      shadow: "Борьба за лидерство в паре, взаимные упрёки, попытки переделать партнёра под свои правила.",
+      light: "Крепкое партнёрство единомышленников, честный диалог, совместный рост и созидательная сила пары.",
+      key: "Строить отношения на общих принципах и уважении границ, а не на спорах о том, кто прав."
+    },
+    en: {
+      title: "\"Principled Union & Shared Strength\"",
+      essence: "The Hierophant (5), Justice (8), and Strength (11) build partnerships rooted in shared values, fairness, and vital synergy.",
+      shadow: "Power struggles, mutual criticism, or trying to force a partner into rigid rules.",
+      light: "Resilient alliance of equals, honest communication, mutual growth, and combined vitality.",
+      key: "Anchor partnership in shared ethics and respect rather than winning arguments."
+    }
+  },
+  "15-5-10": {
+    ru: {
+      title: "«Страсть, магнетизм и лёгкость потока»",
+      essence: "Дьявол (15), Иерофант (5) и Колесо Фортуны (10) соединяют яркую харизму, мудрость опыта и умение легко привлекать людей и ресурсы.",
+      shadow: "Соблазны, ревность, желание управлять людьми через манипуляции или застревание в материальных привязках.",
+      light: "Притягательность, щедрость, умение наслаждаться жизнью без зависимостей и счастливые повороты судьбы.",
+      key: "Сохранять внутреннюю свободу и честность в желаниях — тогда удача сама идёт в руки."
+    },
+    en: {
+      title: "\"Charisma, Wisdom & Effortless Flow\"",
+      essence: "The Devil (15), The Hierophant (5), and Wheel of Fortune (10) blend magnetic presence, grounded wisdom, and natural luck.",
+      shadow: "Temptation, jealousy, manipulative control, or material attachment.",
+      light: "Healthy magnetism, generosity, joyful non-attachment, and fortunate synchronicities.",
+      key: "Keep desires transparent and free of attachment so natural momentum can unfold."
+    }
+  },
+  "3-12-9": {
+    ru: {
+      title: "«Мудрость заботы и самоценность»",
+      essence: "Императрица (3), Повешенный (12) и Отшельник (9) соединяют щедрое плодородие, глубокую эмпатию и внутреннюю мудрость.",
+      shadow: "Жертвенность ради близких в ущерб себе, одиночество вдвоём, гиперопека или обесценивание своих потребностей.",
+      light: "Зрелая забота из изобилия, глубокая интуиция, процветание и гармоничное сочетание семьи и самореализации.",
+      key: "Сначала наполнять собственный ресурс и ценить себя (3, 9), а уже из избытка делиться заботой (12)."
+    },
+    en: {
+      title: "\"Wise Nurturing & Self-Worth\"",
+      essence: "The Empress (3), The Hanged Man (12), and The Hermit (9) unite generous abundance, deep empathy, and inner wisdom.",
+      shadow: "Self-sacrificing care, emotional isolation, over-controlling nurturing, or neglecting personal needs.",
+      light: "Mature abundance, deep intuition, prosperity, and balanced personal fulfillment.",
+      key: "Replenish your own cup first (3, 9) so generosity (12) flows from fullness rather than depletion."
+    }
+  },
+  "16-5-22": {
+    ru: {
+      title: "«Духовный пробудитель»",
+      essence: "Башня (16), Иерофант (5) и Шут (22) дают дар обновлять устаревшие системы знаний и освобождать сознание от догм.",
+      shadow: "Резкое отрицание авторитетов, хаос в жизни, разрушение старого без создания нового.",
+      light: "Ясное видение сути, талант учителя нового времени, внутренняя свобода и устойчивость в любых переменах.",
+      key: "Соединять смелость первооткрывателя (22) с уважением к фундаментальным законам (5)."
+    },
+    en: {
+      title: "\"Spiritual Awakener\"",
+      essence: "The Tower (16), The Hierophant (5), and The Fool (22) grant the gift of reforming outdated frameworks and liberating consciousness.",
+      shadow: "Abrupt rejection of all structure, life chaos, or tearing down without rebuilding.",
+      light: "Clear insight, progressive mentorship, inner freedom, and resilience through change.",
+      key: "Pair pioneering freedom (22) with respect for timeless principles (5)."
+    }
+  }
+};
+
+// Analyze any 3-energy triad (matches named program or synthesizes tailored zone-aware reading)
+DM.analyzeTriad = function (triadDef, energies, lang) {
+  const [e1, e2, e3] = energies;
+  const exactKey = `${e1}-${e2}-${e3}`;
+  const revKey = `${e3}-${e2}-${e1}`;
+  const loc = triadDef[lang];
+
+  const c1 = DM.TAROT_CARDS[e1][lang];
+  const c2 = DM.TAROT_CARDS[e2][lang];
+  const c3 = DM.TAROT_CARDS[e3][lang];
+
+  let matched = DM.TRIAD_PROGRAMS[exactKey] || DM.TRIAD_PROGRAMS[revKey] || null;
+
+  if (!matched) {
+    const targetSorted = [e1, e2, e3].slice().sort((a, b) => a - b).join("-");
+    for (const [k, prog] of Object.entries(DM.TRIAD_PROGRAMS)) {
+      const kSorted = k.split("-").map(Number).sort((a, b) => a - b).join("-");
+      if (kSorted === targetSorted) {
+        matched = prog;
+        break;
+      }
+    }
+  }
+
+  if (matched) {
+    const p = matched[lang];
+    return {
+      title: p.title,
+      essence: p.essence,
+      shadow: p.shadow,
+      light: p.light,
+      key: p.key,
+      isNamed: true
+    };
+  }
+
+  if (lang === "ru") {
+    const kw1 = c1.keywords.slice(0, 2).join(", ").toLowerCase();
+    const kw2 = c2.keywords.slice(0, 2).join(", ").toLowerCase();
+    const kw3 = c3.keywords.slice(0, 2).join(", ").toLowerCase();
+
+    return {
+      title: `«${c1.short} — ${c2.short} — ${c3.short}»`,
+      essence: `В зоне «${loc.name}» связка [${e1} — ${e2} — ${e3}] объединяет три последовательных уровня: ${loc.role1.toLowerCase()} задаёт аркан ${c1.name} (${kw1}), связующим ключом выступает ${c2.name} (${kw2}), а результирующий вектор раскрывает ${c3.name} (${kw3}).`,
+      shadow: `При дисбалансе связки проявляются: ${c1.shadow.replace(/\.$/, "").toLowerCase()}; далее включается ${c2.shadow.replace(/\.$/, "").toLowerCase()}, что в итоге блокирует зону через ${c3.shadow.replace(/\.$/, "").toLowerCase()}.`,
+      light: `В ресурсном состоянии триада работает как единый механизм: ${c1.light.replace(/\.$/, "").toLowerCase()}, опираясь на ${c2.light.replace(/\.$/, "").toLowerCase()}, что приводит к ${c3.light.replace(/\.$/, "").toLowerCase()}.`,
+      key: `Вывести в плюс центральный связующий аркан ${e2} (${c2.name}) — именно он переводит энергию ${e1} (${c1.name}) в устойчивый результат по ${e3} (${c3.name}).`,
+      isNamed: false
+    };
+  } else {
+    const kw1 = c1.keywords.slice(0, 2).join(", ").toLowerCase();
+    const kw2 = c2.keywords.slice(0, 2).join(", ").toLowerCase();
+    const kw3 = c3.keywords.slice(0, 2).join(", ").toLowerCase();
+
+    return {
+      title: `"${c1.short} — ${c2.short} — ${c3.short}"`,
+      essence: `Within "${loc.name}", the triad [${e1} — ${e2} — ${e3}] links three progressive layers: ${loc.role1.toLowerCase()} is shaped by ${c1.name} (${kw1}), bridged through ${c2.name} (${kw2}), and expressed in outcome via ${c3.name} (${kw3}).`,
+      shadow: `Out of balance, this triad triggers ${c1.shadow.replace(/\.$/, "").toLowerCase()}, amplified by ${c2.shadow.replace(/\.$/, "").toLowerCase()}, ultimately blocking this zone through ${c3.shadow.replace(/\.$/, "").toLowerCase()}.`,
+      light: `In harmony, all three energies reinforce one another: ${c1.light.replace(/\.$/, "").toLowerCase()}, channeled through ${c2.light.replace(/\.$/, "").toLowerCase()}, culminating in ${c3.light.replace(/\.$/, "").toLowerCase()}.`,
+      key: `Harmonize the middle pivot arcana ${e2} (${c2.name}) first—it acts as the bridge turning ${e1} (${c1.name}) into tangible mastery in ${e3} (${c3.name}).`,
+      isNamed: false
+    };
   }
 };
 
