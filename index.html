@@ -375,12 +375,20 @@
     }
 
     .deck-grid {
-      display: grid;
-      grid-template-columns: repeat(11, minmax(0, 1fr));
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .deck-row {
+      display: flex;
+      justify-content: center;
       gap: 5px;
     }
 
     .deck-card {
+      width: calc((100% - 35px) / 8); /* ширина строго как при 8 картах в ряд */
+      flex-shrink: 0;
       position: relative;
       background: #12151f;
       border: 1.5px solid #262c3d;
@@ -641,15 +649,20 @@
       }
 
       .deck-grid {
+        gap: 3px;
+      }
+
+      .deck-row {
         gap: 2.5px;
       }
 
       .deck-card {
+        width: calc((100% - 17.5px) / 8);
         border-radius: 4px;
         padding: 1.5px 1px 2.5px;
         border-width: 1px;
       }
-
+      
       .deck-count {
         top: 2px;
         right: 2px;
@@ -1020,22 +1033,33 @@
         const grid = $("arcanaDeck");
         grid.innerHTML = "";
         const counts = isCalculated ? getArcanaCountsInMatrix() : {};
-        DECK_ORDER.forEach((num) => {
-          const base = DM.TAROT_CARDS[num];
-          const loc = base[currentLang];
-          const dispNum = displayDeckNum(num);
-          const cnt = counts[num] || 0;
-          const item = document.createElement("div");
-          item.className = "deck-card" + (selectedArcana === num ? " active" : "");
-          item.dataset.arcana = String(num);
-          item.title = `${dispNum} • ${loc.name}`;
-          item.innerHTML = `
-            ${cnt > 0 ? `<span class="deck-count">×${cnt}</span>` : ""}
-            <div class="deck-art">${DM.getCardSvg(num, false)}</div>
-            <div class="deck-caption">${dispNum} ${loc.short || loc.name}</div>
-          `;
-          item.addEventListener("click", () => selectFromDeck(num));
-          grid.appendChild(item);
+        const rowSizes = [8, 7, 7];
+        let offset = 0;
+
+        rowSizes.forEach((size) => {
+          const row = document.createElement("div");
+          row.className = "deck-row";
+
+          DECK_ORDER.slice(offset, offset + size).forEach((num) => {
+            const base = DM.TAROT_CARDS[num];
+            const loc = base[currentLang];
+            const dispNum = displayDeckNum(num);
+            const cnt = counts[num] || 0;
+            const item = document.createElement("div");
+            item.className = "deck-card" + (selectedArcana === num ? " active" : "");
+            item.dataset.arcana = String(num);
+            item.title = `${dispNum} • ${loc.name}`;
+            item.innerHTML = `
+              ${cnt > 0 ? `<span class="deck-count">×${cnt}</span>` : ""}
+              <div class="deck-art">${DM.getCardSvg(num, false)}</div>
+              <div class="deck-caption">${dispNum} ${loc.short || loc.name}</div>
+            `;
+            item.addEventListener("click", () => selectFromDeck(num));
+            row.appendChild(item);
+          });
+
+          grid.appendChild(row);
+          offset += size;
         });
       }
 
