@@ -5,6 +5,11 @@ window.DM_PEOPLE = [
     "dob": "04/20/1889"
   },
   {
+    "name": "Александр Ш",
+    "gender": "Male",
+    "dob": "05/03/2017"
+  },
+  {
     "name": "Наталия Л",
     "gender": "Female",
     "dob": "09/29/1971"
@@ -15,7 +20,12 @@ window.DM_PEOPLE = [
     "dob": "04/29/1968"
   },
   {
-    "name": "Дима Ч",
+    "name": "Матвей Н",
+    "gender": "Male",
+    "dob": "12/23/2005"
+  },
+  {
+    "name": "Дмитрий Ч",
     "gender": "Male",
     "dob": "08/09/1996"
   },
@@ -30,12 +40,17 @@ window.DM_PEOPLE = [
     "dob": "11/20/2005"
   },
   {
-    "name": "Вика У",
+    "name": "Ярослав П",
+    "gender": "Male",
+    "dob": "05/24/1999"
+  },
+  {
+    "name": "Виктория У",
     "gender": "Female",
     "dob": "12/26/1991"
   },
   {
-    "name": "Миша М",
+    "name": "Михаил М",
     "gender": "Male",
     "dob": "07/18/2003"
   },
@@ -45,12 +60,12 @@ window.DM_PEOPLE = [
     "dob": "09/22/1997"
   },
   {
-    "name": "Саша К",
+    "name": "Александра К",
     "gender": "Female",
     "dob": "06/25/2008"
   },
   {
-    "name": "Лера Ш",
+    "name": "Валерия Ш",
     "gender": "Female",
     "dob": "07/29/1995"
   },
