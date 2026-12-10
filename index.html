@@ -1290,9 +1290,9 @@
           `- ${personalPurposeLabel}: ${arc(m.personalPurp)}`,
           `- ${socialPurposeLabel}: ${arc(m.socialPurp)}`,
           `- ${L.s5[3]}: ${arc(m.generalPurp)}`, "",
-          `**${L.s7}**`,
-          ...triadLines, "",
           `**${L.s6}**`,
+          ...triadLines, "",
+          `**${L.s7}**`,
           ...Object.entries(m.ageArcs).map(([k, v]) => `- ${k.replace("-", "–")} ${L.yrs}: [${v.join(", ")}]`)
         ].join("\n");
       }
