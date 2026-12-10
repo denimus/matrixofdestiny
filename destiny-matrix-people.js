@@ -1,16 +1,16 @@
 window.DM_PEOPLE = [
   {
-    "name": "Гитлер",
+    "name": "Адольф Г",
     "gender": "Male",
     "dob": "04/20/1889"
   },
   {
-    "name": "Мама",
+    "name": "Наталия Л",
     "gender": "Female",
     "dob": "09/29/1971"
   },
   {
-    "name": "Папа",
+    "name": "Роман Л",
     "gender": "Male",
     "dob": "04/29/1968"
   },
